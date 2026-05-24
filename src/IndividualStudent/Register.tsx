@@ -106,10 +106,10 @@ export default function Register() {
 
       console.log("Register Data:", apiData);
       console.log("College Name being sent:", formData.college);
-      console.log("Making API call to: http://192.168.0.131:9000/student/register");
+      console.log("Making API call to: http://192.168.0.161:9000/student/register");
 
       const response = await axios.post(
-        "http://192.168.0.131:9000/student/register",
+        "http://192.168.0.161:9000/student/register",
         apiData,
         {
           headers: {
@@ -128,7 +128,7 @@ export default function Register() {
     } catch (err: any) {
       console.error("Registration Error:", err);
       console.error("Error Response:", err.response?.data);
-      
+
       if (err.response?.data?.detail) {
         // Handle specific college error
         if (err.response.data.detail.includes("College not found or inactive")) {
@@ -173,9 +173,9 @@ export default function Register() {
 
     try {
       console.log("Resending OTP for:", formData.email);
-      
+
       const response = await axios.post(
-        "http://192.168.0.131:9000/student/resend-otp",
+        "http://192.168.0.161:9000/student/resend-otp",
         {
           email: formData.email,
           purpose: "register", // Changed from "registration" to "register"
@@ -188,7 +188,7 @@ export default function Register() {
       );
 
       console.log("Resend OTP Response:", response.data);
-      
+
       // Reset OTP state and timer
       setOtpDigits(["", "", "", "", "", ""]);
       setOtpError("");
@@ -423,11 +423,10 @@ export default function Register() {
                 {/* Technical */}
                 <div
                   onClick={() => handleCourseChange("Technical")}
-                  className={`p-3 rounded-lg border cursor-pointer transition ${
-                    formData.courses.includes("Technical")
-                      ? "border-purple-600 bg-purple-50"
-                      : "border-gray-200"
-                  }`}
+                  className={`p-3 rounded-lg border cursor-pointer transition ${formData.courses.includes("Technical")
+                    ? "border-purple-600 bg-purple-50"
+                    : "border-gray-200"
+                    }`}
                 >
                   <div className="flex items-center gap-2">
                     <input
@@ -448,11 +447,10 @@ export default function Register() {
                 {/* Non Technical */}
                 <div
                   onClick={() => handleCourseChange("Non-Technical")}
-                  className={`p-3 rounded-lg border cursor-pointer transition ${
-                    formData.courses.includes("Non-Technical")
-                      ? "border-purple-600 bg-purple-50"
-                      : "border-gray-200"
-                  }`}
+                  className={`p-3 rounded-lg border cursor-pointer transition ${formData.courses.includes("Non-Technical")
+                    ? "border-purple-600 bg-purple-50"
+                    : "border-gray-200"
+                    }`}
                 >
                   <div className="flex items-center gap-2">
                     <input
@@ -634,17 +632,17 @@ export default function Register() {
                         background: "#fff",
                         ...(i === otpDigits.findIndex((v) => v === "")
                           ? {
-                              borderColor: "#7e22ce",
-                              boxShadow: "0 0 0 3px rgba(126,34,206,0.15)",
-                            }
+                            borderColor: "#7e22ce",
+                            boxShadow: "0 0 0 3px rgba(126,34,206,0.15)",
+                          }
                           : {}),
                         ...(d
                           ? {
-                              background:
-                                "linear-gradient(135deg, #7e22ce, #4f46e5)",
-                              color: "#fff",
-                              border: "none",
-                            }
+                            background:
+                              "linear-gradient(135deg, #7e22ce, #4f46e5)",
+                            color: "#fff",
+                            border: "none",
+                          }
                           : {}),
                       }}
                     />

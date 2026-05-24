@@ -42,10 +42,10 @@ export default function Success1() {
     if (!validatePassword()) return;
 
     setLoading(true);
-    
+
     try {
       const response = await axios.post(
-        "http://192.168.0.131:9000/student/set-password",
+        "http://192.168.0.161:9000/student/set-password",
         {
           email: email,
           otp: otp,
@@ -59,7 +59,7 @@ export default function Success1() {
       );
 
       console.log("Set Password Response:", response.data);
-      
+
       // Success - redirect to login
       setLoading(false);
       navigate("/individual");

@@ -48,7 +48,7 @@ export default function Individual() {
 
     try {
       const response = await axios.post(
-        "http://192.168.0.131:9000/student/login",
+        "http://192.168.0.161:9000/student/login",
         {
           email: email,
           password: password,
@@ -67,7 +67,7 @@ export default function Individual() {
         localStorage.setItem("access_token", response.data.access_token);
         localStorage.setItem("token_type", response.data.token_type);
         setLoginError("");
-        navigate("/studentdashboard");
+        navigate("/subscription");
       } else {
         setLoginError("Invalid email or password");
       }
@@ -129,7 +129,6 @@ export default function Individual() {
               Sign in to continue your learning journey
             </p>
           </div>
-
           <div className="p-5 sm:p-6 space-y-4 sm:space-y-5">
             {/* Email */}
             <div>
